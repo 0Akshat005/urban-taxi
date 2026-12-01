@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, CalendarCheck } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { redirectToOwnerWhatsApp } from '../types/booking';
 
 // Magnetic Button Wrapper
 function MagneticButton({ children, className, onClick }: { children: React.ReactNode, className?: string, onClick?: () => void }) {
@@ -68,7 +69,7 @@ export function FloatingContactButtons() {
         <MagneticButton
           className="bg-accent text-primary p-2.5 sm:p-3.5 md:p-4 shadow-glass hover:bg-white"
           onClick={() => {
-            window.dispatchEvent(new CustomEvent('openBooking'));
+            redirectToOwnerWhatsApp();
             setShowPhonePopup(false);
             setShowWaPopup(false);
           }}
