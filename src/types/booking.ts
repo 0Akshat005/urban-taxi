@@ -1,5 +1,6 @@
 export type TripType = 'airport' | 'outstation' | 'local';
 export type AirportDirection = 'pickup' | 'drop';
+export type VehicleKey = 'urbania' | 'crysta';
 
 export interface QuickTripDraft {
   tripType: TripType;
@@ -9,6 +10,38 @@ export interface QuickTripDraft {
   date: string;
   time: string;
 }
+
+export const VEHICLE_TARIFFS: Record<
+  VehicleKey,
+  {
+    name: string;
+    whatsappName: string;
+    airport: string;
+    localPrice: string;
+    localKm: string;
+    outstation: string;
+    extraCharges: readonly string[];
+  }
+> = {
+  urbania: {
+    name: 'Force Urbania',
+    whatsappName: 'Force Urbania (17 Seater)',
+    airport: '₹4,000',
+    localPrice: '₹9,000',
+    localKm: '300 km',
+    outstation: '₹35/km',
+    extraCharges: ['Toll tax', 'Hill rate (if applicable)', 'Driver night halt (₹300/night)'],
+  },
+  crysta: {
+    name: 'Innova Crysta',
+    whatsappName: 'Toyota Innova Crysta (7 Seater)',
+    airport: '₹2,000',
+    localPrice: '₹5,500',
+    localKm: '250 km',
+    outstation: '₹19/km',
+    extraCharges: ['Toll tax', 'Hill rate (if applicable)', 'Driver night halt (₹300/night)'],
+  },
+};
 
 export const OWNER_WHATSAPP_NUMBER = '919823959770';
 export const NAGPUR_AIRPORT_SHORT = 'Nagpur Airport (NAG)';
@@ -42,6 +75,21 @@ export function getTodayIsoDate(): string {
   return `${year}-${month}-${day}`;
 }
 
+function getVehicleRateLabel(vehicle: string, tripType?: TripType): string | null {
+  const key: VehicleKey | null = vehicle.toLowerCase().includes('urbania')
+    ? 'urbania'
+    : vehicle.toLowerCase().includes('crysta') || vehicle.toLowerCase().includes('innova')
+      ? 'crysta'
+      : null;
+
+  if (!key || !tripType) return null;
+  const tariff = VEHICLE_TARIFFS[key];
+
+  if (tripType === 'airport') return `${tariff.airport} (Airport Pickup / Drop)`;
+  if (tripType === 'local') return `${tariff.localPrice} (Local ${tariff.localKm})`;
+  return `${tariff.outstation} (Outstation)`;
+}
+
 /**
  * Builds a pre-filled WhatsApp chat URL for the owner based on trip details and chosen vehicle.
  */
@@ -67,6 +115,9 @@ export function buildWhatsAppBookingUrl(options?: {
 
   if (packageInfo) {
     lines.push(`• Package: ${packageInfo}`);
+  } else if (vehicle && draft?.tripType) {
+    const rateLabel = getVehicleRateLabel(vehicle, draft.tripType);
+    if (rateLabel) lines.push(`• Tariff: ${rateLabel}`);
   }
 
   if (draft) {
@@ -85,8 +136,12 @@ export function buildWhatsAppBookingUrl(options?: {
       const loc = draft.pickup?.trim() || 'Nagpur City';
       lines.push(`• Pickup: ${loc}`);
     } else {
-      const from = draft.pickup?.trim() || (draft.airportDirection === 'pickup' ? NAGPUR_AIRPORT_SHORT : 'Nagpur');
-      const to = draft.drop?.trim() || (draft.airportDirection === 'drop' ? NAGPUR_AIRPORT_SHORT : 'To be shared');
+      const from =
+        draft.pickup?.trim() ||
+        (draft.airportDirection === 'pickup' ? NAGPUR_AIRPORT_SHORT : 'Nagpur');
+      const to =
+        draft.drop?.trim() ||
+        (draft.airportDirection === 'drop' ? NAGPUR_AIRPORT_SHORT : 'To be shared');
       lines.push(`• Route: ${from} → ${to}`);
     }
 
@@ -94,7 +149,7 @@ export function buildWhatsAppBookingUrl(options?: {
     if (draft.time) lines.push(`• Time: ${draft.time}`);
   }
 
-  lines.push(`Please share fare and availability.`);
+  lines.push(`Please share confirmation.`);
 
   return `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

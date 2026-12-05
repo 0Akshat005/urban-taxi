@@ -13,8 +13,8 @@ const faqs = [
     answer: 'While our journeys must originate in Nagpur, we offer outstation travel to any destination across Maharashtra and India.'
   },
   {
-    question: 'What is included in the premium pricing?',
-    answer: 'Our pricing includes the vehicle rental, professional chauffeur, fuel, and standard amenities (AC, audio system). Tolls and parking fees are calculated transparently. There are no hidden charges.'
+    question: 'What extra charges apply apart from the base tariff?',
+    answer: 'Base tariffs cover the vehicle, fuel, and chauffeur. Toll tax, hill rates (if applicable), and driver night halt charges (₹300/night) are billed transparently with zero hidden fees.'
   },
   {
     question: 'How are your vehicles sanitized?',

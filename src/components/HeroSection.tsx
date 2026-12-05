@@ -4,10 +4,16 @@ import { Star, CheckCircle2, Clock, ShieldCheck, ArrowRight, Play, Phone } from 
 import { QuickBookingBar } from './QuickBookingBar';
 import {
   NAGPUR_AIRPORT_SHORT,
+  VEHICLE_TARIFFS,
   getTodayIsoDate,
   redirectToOwnerWhatsApp,
 } from '../types/booking';
-import type { QuickTripDraft } from '../types/booking';
+import type { QuickTripDraft, TripType, VehicleKey } from '../types/booking';
+
+const HERO_VEHICLES: { key: VehicleKey; ctaLabel: string }[] = [
+  { key: 'urbania', ctaLabel: 'Book Urbania' },
+  { key: 'crysta', ctaLabel: 'Book Crysta' },
+];
 
 export function HeroSection() {
   const [quickDraft, setQuickDraft] = useState<QuickTripDraft>({
@@ -21,6 +27,30 @@ export function HeroSection() {
 
   const handleDraftChange = (patch: Partial<QuickTripDraft>) => {
     setQuickDraft((prev) => ({ ...prev, ...patch }));
+  };
+
+  const renderRateRow = (
+    mode: TripType,
+    label: string,
+    price: string,
+    note?: string
+  ) => {
+    const isHighlighted = quickDraft.tripType === mode;
+    return (
+      <div
+        className={`flex items-baseline justify-between gap-2 rounded-lg px-2 py-0.5 -mx-2 transition-colors ${
+          isHighlighted ? 'bg-accent/15 border border-accent/25' : 'border border-transparent'
+        }`}
+      >
+        <span className={isHighlighted ? 'text-white font-medium' : 'text-gray-300 font-light'}>
+          {label}:
+        </span>
+        <div className="text-right shrink-0">
+          <strong className="text-accent font-sans font-bold text-sm">{price}</strong>
+          {note && <span className="text-gray-400 font-light text-[11px] ml-1">{note}</span>}
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -56,77 +86,42 @@ export function HeroSection() {
             {/* Minimal Airport / Outstation / Local Trip Strip */}
             <QuickBookingBar draft={quickDraft} onChange={handleDraftChange} />
 
-            {/* Vehicle Cards - One Tap Redirect Straight to Owner WhatsApp */}
+            {/* Vehicle Cards - Direct Owner WhatsApp Redirect with Mode-Highlighted Tariffs */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 w-full mb-3.5 sm:mb-4">
-              {/* Force Urbania */}
-              <div className="bg-black/60 backdrop-blur-md border border-accent/25 hover:border-accent/50 rounded-2xl p-3 sm:p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col justify-between text-left">
-                <div>
-                  <h4 className="text-accent text-sm sm:text-[15px] font-heading font-bold uppercase tracking-wider mb-1.5">
-                    Force Urbania
-                  </h4>
-                  <div className="space-y-0.5 text-xs sm:text-[13px]">
+              {HERO_VEHICLES.map(({ key, ctaLabel }) => {
+                const tariff = VEHICLE_TARIFFS[key];
+                return (
+                  <div
+                    key={key}
+                    className="bg-black/60 backdrop-blur-md border border-accent/25 hover:border-accent/50 rounded-2xl p-3 sm:p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col justify-between text-left"
+                  >
                     <div>
-                      <span className="text-gray-300 font-light">Local: </span>
-                      <strong className="text-accent font-sans font-bold text-sm">₹8,400</strong>
-                      <span className="text-gray-400 font-light text-[11px] ml-1">(8h / 80km)</span>
+                      <h4 className="text-accent text-sm sm:text-[15px] font-heading font-bold uppercase tracking-wider mb-2">
+                        {tariff.name}
+                      </h4>
+                      <div className="space-y-1 text-xs sm:text-[13px]">
+                        {renderRateRow('airport', 'Airport (NAG)', tariff.airport)}
+                        {renderRateRow('local', 'Local', tariff.localPrice, `(${tariff.localKm})`)}
+                        {renderRateRow('outstation', 'Outstation', tariff.outstation)}
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-gray-300 font-light">Outstation: </span>
-                      <strong className="text-accent font-sans font-bold text-sm">₹9,713</strong>
-                      <span className="text-gray-400 font-light text-[11px]">/day</span>
-                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        redirectToOwnerWhatsApp({
+                          vehicle: tariff.whatsappName,
+                          draft: quickDraft,
+                        })
+                      }
+                      className="w-full mt-3 py-2.5 px-4 bg-accent text-primary font-bold uppercase tracking-widest text-[11px] sm:text-xs hover:bg-white transition-all flex items-center justify-center space-x-2 rounded-lg shadow-md cursor-pointer"
+                    >
+                      <span>{ctaLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </button>
                   </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    redirectToOwnerWhatsApp({
-                      vehicle: 'Force Urbania (17 Seater)',
-                      draft: quickDraft,
-                    })
-                  }
-                  className="w-full mt-2.5 sm:mt-3 py-2.5 px-4 bg-accent text-primary font-bold uppercase tracking-widest text-[11px] sm:text-xs hover:bg-white transition-all flex items-center justify-center space-x-2 rounded-lg shadow-md cursor-pointer"
-                >
-                  <span>Book Urbania</span>
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                </button>
-              </div>
-
-              {/* Innova Crysta */}
-              <div className="bg-black/60 backdrop-blur-md border border-accent/25 hover:border-accent/50 rounded-2xl p-3 sm:p-4 shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-all duration-300 flex flex-col justify-between text-left">
-                <div>
-                  <h4 className="text-accent text-sm sm:text-[15px] font-heading font-bold uppercase tracking-wider mb-1.5">
-                    Innova Crysta
-                  </h4>
-                  <div className="space-y-0.5 text-xs sm:text-[13px]">
-                    <div>
-                      <span className="text-gray-300 font-light">Local: </span>
-                      <strong className="text-accent font-sans font-bold text-sm">₹2,414</strong>
-                      <span className="text-gray-400 font-light text-[11px] ml-1">(4h / 40km)</span>
-                    </div>
-                    <div>
-                      <span className="text-gray-300 font-light">Outstation: </span>
-                      <strong className="text-accent font-sans font-bold text-sm">₹6,405</strong>
-                      <span className="text-gray-400 font-light text-[11px]">/day</span>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    redirectToOwnerWhatsApp({
-                      vehicle: 'Toyota Innova Crysta (7 Seater)',
-                      draft: quickDraft,
-                    })
-                  }
-                  className="w-full mt-2.5 sm:mt-3 py-2.5 px-4 bg-accent text-primary font-bold uppercase tracking-widest text-[11px] sm:text-xs hover:bg-white transition-all flex items-center justify-center space-x-2 rounded-lg shadow-md cursor-pointer"
-                >
-                  <span>Book Crysta</span>
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                </button>
-              </div>
+                );
+              })}
             </div>
 
             {/* Compact Trust Strip */}

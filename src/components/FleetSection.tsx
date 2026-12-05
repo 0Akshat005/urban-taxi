@@ -9,10 +9,11 @@ import {
   CheckCircle2,
   ArrowRight,
   Phone,
+  Info,
+  Award,
 } from 'lucide-react';
-import { redirectToOwnerWhatsApp } from '../types/booking';
-
-type VehicleKey = 'urbania' | 'crysta';
+import { VEHICLE_TARIFFS, redirectToOwnerWhatsApp } from '../types/booking';
+import type { VehicleKey } from '../types/booking';
 
 const fleet: { id: VehicleKey; name: string; image: string }[] = [
   {
@@ -37,60 +38,53 @@ const serviceDetails: Record<
     image: string;
     tagline: string;
     description: string;
-    capacity: string;
-    luggage: string;
-    features: string[];
-    pricing: {
-      local: string;
-      outstation: string;
-    };
+    specs: { icon: typeof Users; label: string }[];
+    specialFeatures: string[];
   }
 > = {
   urbania: {
     title: 'Force Urbania Service',
-    whatsappName: 'Force Urbania (17 Seater)',
+    whatsappName: VEHICLE_TARIFFS.urbania.whatsappName,
     shortName: 'Urbania',
     category: '16+1 Luxury Minibus',
     image: '/force-urbania.avif',
-    tagline: 'The Ultimate Group Travel Experience',
+    tagline: 'Built for Effortless Long-Distance Group Luxury',
     description:
-      'Experience airplane-like comfort for large families, corporate outings, and wedding groups with panoramic views and standing-height cabin.',
-    capacity: '16+1 Seater',
-    luggage: '15 Bags',
-    features: [
-      'Standing Height Cabin & Wide Aisle',
-      'Individual AC Vents & USB Ports',
-      'Panoramic UV-Cut Windows',
-      'Premium Reclining Captain Seats',
-      'Roof Luggage Carrier & Boot Space',
+      'Airplane-style standing-height comfort for family tours, corporate delegations, and wedding travel with thoughtful cabin amenities.',
+    specs: [
+      { icon: Users, label: '16+1 Seater' },
+      { icon: Briefcase, label: 'Ample Luggage' },
+      { icon: Snowflake, label: 'Dual AC' },
+      { icon: ShieldCheck, label: 'Verified' },
     ],
-    pricing: {
-      local: '₹8,400 (8 hrs & 80 kms)',
-      outstation: '₹9,713 / day (250 kms)',
-    },
+    specialFeatures: [
+      'Ice Box with Clean Drinking Water',
+      'Charging Point on Every Seat',
+      'Luxury Reclining Seats',
+      'Last-Row Sofa-Cum-Bed',
+    ],
   },
   crysta: {
     title: 'Toyota Innova Crysta Service',
-    whatsappName: 'Toyota Innova Crysta (7 Seater)',
+    whatsappName: VEHICLE_TARIFFS.crysta.whatsappName,
     shortName: 'Crysta',
-    category: '6+1 Premium SUV',
+    category: '6+1 VIP Protocol SUV',
     image: '/white-innova.png',
-    tagline: 'The Gold Standard in Chauffeur Travel',
+    tagline: 'Trusted Fleet for VIP & Protocol Duties',
     description:
-      'The preferred choice for corporate leaders, airport transfers, and VIP travel. Renowned for its silent cabin and supreme ride comfort.',
-    capacity: '6+1 Seater',
-    luggage: '4 Bags',
-    features: [
-      'Plush Captain Seats with Armrests',
-      'Whisper-Quiet Insulated Cabin',
-      'Dual-Zone Automatic Climate Control',
-      'Smooth Highway Performance',
-      'Dedicated Chauffeur & Sanitized Interior',
+      'Preferred for official protocol duties, corporate leadership, and smooth airport transfers from Nagpur.',
+    specs: [
+      { icon: Award, label: 'Protocol Duty' },
+      { icon: Users, label: '6+1 Seater' },
+      { icon: Snowflake, label: 'Dual AC' },
+      { icon: ShieldCheck, label: 'Sanitized' },
     ],
-    pricing: {
-      local: '₹2,414 (4 hrs & 40 kms)',
-      outstation: '₹6,405 / day (300 kms)',
-    },
+    specialFeatures: [
+      'Vehicle Used in Protocol Duties',
+      'Plush Captain Seats',
+      'Whisper-Quiet Chauffeur Cabin',
+      '24×7 Punctual Airport Transfers',
+    ],
   },
 };
 
@@ -168,7 +162,6 @@ export function FleetSection() {
     };
   }, [activeService]);
 
-  // Smooth auto-scroll inside vehicle details modal when open
   useEffect(() => {
     if (!activeService) return;
 
@@ -230,6 +223,7 @@ export function FleetSection() {
   };
 
   const activeDetails = activeService ? serviceDetails[activeService] : null;
+  const activeTariff = activeService ? VEHICLE_TARIFFS[activeService] : null;
 
   return (
     <section id="fleet" className="pt-10 pb-12 sm:pt-12 sm:pb-16 md:py-24 bg-primary relative">
@@ -279,7 +273,7 @@ export function FleetSection() {
 
       {/* Vehicle Service Details Popup Modal */}
       <AnimatePresence>
-        {activeDetails && (
+        {activeDetails && activeTariff && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -351,71 +345,76 @@ export function FleetSection() {
                   {activeDetails.description}
                 </p>
 
-                {/* Specs Pill row */}
+                {/* Concise 4-Tile Core Spec Row */}
                 <div className="grid grid-cols-4 gap-1.5 sm:gap-2 mb-4 sm:mb-5">
-                  <div className="bg-white/5 border border-white/10 rounded-lg p-2 sm:p-2.5 text-center">
-                    <Users size={14} className="text-accent mx-auto mb-0.5 sm:mb-1" />
-                    <span className="text-[10px] sm:text-[11px] font-medium text-white block">
-                      {activeDetails.capacity}
-                    </span>
-                  </div>
-                  <div className="bg-white/5 border border-white/10 rounded-lg p-2 sm:p-2.5 text-center">
-                    <Briefcase size={14} className="text-accent mx-auto mb-0.5 sm:mb-1" />
-                    <span className="text-[10px] sm:text-[11px] font-medium text-white block">
-                      {activeDetails.luggage}
-                    </span>
-                  </div>
-                  <div className="bg-white/5 border border-white/10 rounded-lg p-2 sm:p-2.5 text-center">
-                    <Snowflake size={14} className="text-accent mx-auto mb-0.5 sm:mb-1" />
-                    <span className="text-[10px] sm:text-[11px] font-medium text-white block">
-                      Dual AC
-                    </span>
-                  </div>
-                  <div className="bg-white/5 border border-white/10 rounded-lg p-2 sm:p-2.5 text-center">
-                    <ShieldCheck size={14} className="text-accent mx-auto mb-0.5 sm:mb-1" />
-                    <span className="text-[10px] sm:text-[11px] font-medium text-white block">
-                      Verified
-                    </span>
-                  </div>
+                  {activeDetails.specs.map((spec) => {
+                    const Icon = spec.icon;
+                    return (
+                      <div
+                        key={spec.label}
+                        className="bg-white/5 border border-white/10 rounded-lg p-2 sm:p-2.5 text-center"
+                      >
+                        <Icon size={14} className="text-accent mx-auto mb-0.5 sm:mb-1" />
+                        <span className="text-[10px] sm:text-[11px] font-medium text-white block">
+                          {spec.label}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
 
-                {/* Features List */}
+                {/* Symmetrical 2x2 Pareto Special Features Grid */}
                 <div className="mb-4 sm:mb-5 bg-white/[0.03] border border-white/10 rounded-xl p-3 sm:p-4">
-                  <h4 className="text-[10px] uppercase tracking-widest text-accent font-semibold mb-2 sm:mb-3">
-                    Service Highlights &amp; Amenities
+                  <h4 className="text-[10px] uppercase tracking-widest text-accent font-semibold mb-2.5">
+                    Special Features
                   </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
-                    {activeDetails.features.map((feat) => (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {activeDetails.specialFeatures.map((feat) => (
                       <div
                         key={feat}
-                        className="flex items-center space-x-2 text-textSecondary text-[11px] sm:text-xs"
+                        className="flex items-center space-x-2 text-gray-200 text-xs"
                       >
-                        <CheckCircle2 size={12} className="text-accent shrink-0" />
+                        <CheckCircle2 size={13} className="text-accent shrink-0" />
                         <span>{feat}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Pricing Snapshot */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-accent/10 border border-accent/20 rounded-xl p-3 sm:p-3.5 mb-5 sm:mb-6 gap-1.5 sm:gap-2">
-                  <div>
-                    <span className="text-[9px] uppercase tracking-widest text-gray-400 block">
-                      Starting Rates
-                    </span>
-                    <span className="text-[11px] sm:text-xs text-white">
-                      Local:{' '}
-                      <strong className="text-accent font-sans">
-                        {activeDetails.pricing.local}
+                {/* Structured Tariff & Extra Charges Card */}
+                <div className="bg-accent/10 border border-accent/25 rounded-xl p-3.5 mb-5 sm:mb-6">
+                  <div className="grid grid-cols-3 gap-2 text-center sm:text-left">
+                    <div>
+                      <span className="text-[9px] uppercase tracking-wider text-gray-400 block">
+                        Airport (NAG)
+                      </span>
+                      <strong className="text-sm sm:text-base text-accent font-sans font-bold">
+                        {activeTariff.airport}
                       </strong>
-                    </span>
+                    </div>
+                    <div>
+                      <span className="text-[9px] uppercase tracking-wider text-gray-400 block">
+                        Local ({activeTariff.localKm})
+                      </span>
+                      <strong className="text-sm sm:text-base text-accent font-sans font-bold">
+                        {activeTariff.localPrice}
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="text-[9px] uppercase tracking-wider text-gray-400 block">
+                        Outstation
+                      </span>
+                      <strong className="text-sm sm:text-base text-accent font-sans font-bold">
+                        {activeTariff.outstation}
+                      </strong>
+                    </div>
                   </div>
-                  <div className="text-left sm:text-right">
-                    <span className="text-[11px] sm:text-xs text-white">
-                      Outstation:{' '}
-                      <strong className="text-accent font-sans">
-                        {activeDetails.pricing.outstation}
-                      </strong>
+
+                  <div className="mt-2.5 pt-2.5 border-t border-white/10 flex items-start gap-1.5 text-[11px] text-gray-300">
+                    <Info size={13} className="text-accent shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white font-medium">Extra Charges:</strong>{' '}
+                      {activeTariff.extraCharges.join(' • ')}
                     </span>
                   </div>
                 </div>
