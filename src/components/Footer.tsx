@@ -1,4 +1,5 @@
 import { Phone, MapPin, Globe, MessageCircle, Send } from 'lucide-react';
+import { OWNER_PHONE_DISPLAY, OWNER_PHONE_TEL } from '../types/booking';
 
 export function Footer() {
   return (
@@ -63,10 +64,7 @@ export function Footer() {
               </li>
               <li className="flex items-start space-x-3 md:space-x-4">
                 <Phone className="text-accent shrink-0 mt-0.5" size={18} />
-                <div className="flex flex-col space-y-1.5">
-                  <a href="tel:+919823959770" className="hover:text-accent transition-colors">+91 9823959770</a>
-                  <a href="tel:+919811612383" className="hover:text-accent transition-colors">+91 9811612383</a>
-                </div>
+                <a href={OWNER_PHONE_TEL} className="hover:text-accent transition-colors">{OWNER_PHONE_DISPLAY}</a>
               </li>
             </ul>
           </div>

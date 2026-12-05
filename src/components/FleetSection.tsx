@@ -12,7 +12,7 @@ import {
   Info,
   Award,
 } from 'lucide-react';
-import { VEHICLE_TARIFFS, redirectToOwnerWhatsApp } from '../types/booking';
+import { OWNER_PHONE_TEL, VEHICLE_TARIFFS, redirectToOwnerWhatsApp } from '../types/booking';
 import type { VehicleKey } from '../types/booking';
 
 const fleet: { id: VehicleKey; name: string; image: string }[] = [
@@ -433,7 +433,7 @@ export function FleetSection() {
                     <ArrowRight size={14} />
                   </button>
                   <a
-                    href="tel:+919823959770"
+                    href={OWNER_PHONE_TEL}
                     className="flex-1 py-2.5 sm:py-3 px-4 border border-accent/60 text-accent hover:bg-accent/10 transition-colors text-[11px] sm:text-xs uppercase tracking-widest font-bold flex items-center justify-center space-x-2 rounded-sm cursor-pointer"
                   >
                     <Phone size={14} />

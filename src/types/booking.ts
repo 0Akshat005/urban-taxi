@@ -43,7 +43,9 @@ export const VEHICLE_TARIFFS: Record<
   },
 };
 
-export const OWNER_WHATSAPP_NUMBER = '919823959770';
+export const OWNER_WHATSAPP_NUMBER = '917590956101';
+export const OWNER_PHONE_DISPLAY = '+91 75909 56101';
+export const OWNER_PHONE_TEL = 'tel:+917590956101';
 export const NAGPUR_AIRPORT_SHORT = 'Nagpur Airport (NAG)';
 
 export const NAGPUR_HUB_SUGGESTIONS = [

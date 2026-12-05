@@ -4,6 +4,8 @@ import { Star, CheckCircle2, Clock, ShieldCheck, ArrowRight, Play, Phone } from 
 import { QuickBookingBar } from './QuickBookingBar';
 import {
   NAGPUR_AIRPORT_SHORT,
+  OWNER_PHONE_DISPLAY,
+  OWNER_PHONE_TEL,
   VEHICLE_TARIFFS,
   getTodayIsoDate,
   redirectToOwnerWhatsApp,
@@ -156,28 +158,17 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Concise Contact Pills */}
+            {/* Concise Contact Pill */}
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 w-full">
               <a
-                href="tel:+919823959770"
-                className="inline-flex items-center space-x-2 bg-black/60 hover:bg-black/80 backdrop-blur-sm border border-accent/30 hover:border-accent py-1.5 px-3 rounded-full group transition-all shadow-md"
+                href={OWNER_PHONE_TEL}
+                className="inline-flex items-center space-x-2 bg-black/60 hover:bg-black/80 backdrop-blur-sm border border-accent/30 hover:border-accent py-1.5 px-3.5 rounded-full group transition-all shadow-md"
               >
                 <div className="w-5 h-5 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center shrink-0">
                   <Phone size={11} className="text-accent" />
                 </div>
                 <span className="text-white text-[11px] sm:text-xs font-medium tracking-wide group-hover:text-accent transition-colors">
-                  +91 98239 59770
-                </span>
-              </a>
-              <a
-                href="tel:+919811612383"
-                className="inline-flex items-center space-x-2 bg-black/60 hover:bg-black/80 backdrop-blur-sm border border-accent/30 hover:border-accent py-1.5 px-3 rounded-full group transition-all shadow-md"
-              >
-                <div className="w-5 h-5 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center shrink-0">
-                  <Phone size={11} className="text-accent" />
-                </div>
-                <span className="text-white text-[11px] sm:text-xs font-medium tracking-wide group-hover:text-accent transition-colors">
-                  +91 98116 12383
+                  {OWNER_PHONE_DISPLAY}
                 </span>
               </a>
             </div>
