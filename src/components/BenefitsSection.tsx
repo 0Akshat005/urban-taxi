@@ -10,7 +10,7 @@ const benefits = [
   { icon: Navigation, title: 'GPS Tracking', desc: 'Real-time tracking for peace of mind during your entire journey.' },
 ];
 
-const sliderImages = ['/force-urbania.avif', '/white-innova.png'];
+const sliderImages = ['/force-urbania-real.jpg', '/innova-crysta-real.jpg'];
 
 export function BenefitsSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);

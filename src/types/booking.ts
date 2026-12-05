@@ -29,8 +29,8 @@ export const VEHICLE_TARIFFS: Record<
     airport: '₹4,000',
     localPrice: '₹9,000',
     localKm: '300 km',
-    outstation: '₹35/km',
-    extraCharges: ['Toll tax', 'Hill rate (if applicable)', 'Driver night halt (₹300/night)'],
+    outstation: '₹34/km',
+    extraCharges: ['Tolls & parking extra', 'Hill rate (if applicable)', 'Driver night halt (₹300/night)'],
   },
   crysta: {
     name: 'Innova Crysta',
@@ -38,8 +38,8 @@ export const VEHICLE_TARIFFS: Record<
     airport: '₹2,000',
     localPrice: '₹5,500',
     localKm: '250 km',
-    outstation: '₹19/km',
-    extraCharges: ['Toll tax', 'Hill rate (if applicable)', 'Driver night halt (₹300/night)'],
+    outstation: '₹18/km',
+    extraCharges: ['Tolls & parking extra', 'Hill rate (if applicable)', 'Driver night halt (₹300/night)'],
   },
 };
 
@@ -89,7 +89,7 @@ function getVehicleRateLabel(vehicle: string, tripType?: TripType): string | nul
 
   if (tripType === 'airport') return `${tariff.airport} (Airport Pickup / Drop)`;
   if (tripType === 'local') return `${tariff.localPrice} (Local ${tariff.localKm})`;
-  return `${tariff.outstation} (Outstation)`;
+  return `${tariff.outstation} (Outstation, tolls & parking extra)`;
 }
 
 /**

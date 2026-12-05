@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     question: 'What extra charges apply apart from the base tariff?',
-    answer: 'Base tariffs cover the vehicle, fuel, and chauffeur. Toll tax, hill rates (if applicable), and driver night halt charges (₹300/night) are billed transparently with zero hidden fees.'
+    answer: 'Base tariffs cover the vehicle, fuel, and chauffeur. Tolls and parking are extra (at actuals), along with hill rates (if applicable) and driver night halt charges (₹300/night) with zero hidden fees.'
   },
   {
     question: 'How are your vehicles sanitized?',

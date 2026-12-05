@@ -110,6 +110,9 @@ export function HeroSection() {
                         {renderRateRow('local', 'Local', tariff.localPrice, `(${tariff.localKm})`)}
                         {renderRateRow('outstation', 'Outstation', tariff.outstation)}
                       </div>
+                      <p className="text-[10px] sm:text-[11px] text-gray-400 font-light mt-2 pt-1.5 border-t border-white/10">
+                        Tolls &amp; parking extra
+                      </p>
                     </div>
 
                     <a

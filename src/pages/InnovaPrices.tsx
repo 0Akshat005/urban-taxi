@@ -24,9 +24,9 @@ const crystaPackages = [
   {
     category: 'Outstation Rental',
     duration: 'Outstation Standard Rate',
-    price: '19 / km',
-    note: 'Intercity travel originating from Nagpur',
-    pkgLabel: 'Outstation — ₹19/km',
+    price: VEHICLE_TARIFFS.crysta.outstation.replace('₹', '').replace('/km', ' / km'),
+    note: 'Intercity travel from Nagpur • Tolls & parking extra',
+    pkgLabel: `Outstation — ${VEHICLE_TARIFFS.crysta.outstation}`,
   },
 ];
 
@@ -164,7 +164,7 @@ export function InnovaPrices() {
                 </h3>
                 <ul className="space-y-5">
                   {[
-                    'Toll tax (at actuals)',
+                    'Tolls & parking (extra, at actuals)',
                     'Hill rate (if applicable)',
                     'Driver night halt charges (₹300 / night)',
                     'State permit (applicable for interstate travel)',
