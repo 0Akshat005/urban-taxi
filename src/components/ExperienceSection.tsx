@@ -10,10 +10,10 @@ export function ExperienceSection() {
           loop
           muted
           playsInline
-          poster="/hero-bg.png"
-          className="w-full h-full object-cover grayscale-[20%] scale-110 origin-center pointer-events-none"
+          poster="/force-urbania-real.jpg"
+          className="w-full h-full object-cover scale-105 origin-center pointer-events-none"
         >
-          <source src="/innova-crysta-white.mp4" type="video/mp4" />
+          <source src="/fleet-experience.mp4" type="video/mp4" />
         </video>
         {/* Dark Cinematic Overlay */}
         <div className="absolute inset-0 bg-black/50 z-10" />

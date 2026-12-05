@@ -44,11 +44,13 @@ export function VideoModal({ isOpen, onClose }: VideoModalProps) {
           >
             <video
               autoPlay
+              loop
               controls
+              playsInline
+              poster="/force-urbania-real.jpg"
               className="w-full h-full object-cover"
             >
-              {/* Replace with your actual cinematic brand video */}
-              <source src="https://assets.mixkit.co/videos/preview/mixkit-driving-on-a-highway-at-night-with-luxury-car-40810-large.mp4" type="video/mp4" />
+              <source src="/fleet-experience.mp4" type="video/mp4" />
             </video>
           </motion.div>
         </motion.div>

@@ -11,10 +11,10 @@ export function CtaSection() {
           loop
           muted
           playsInline
-          poster="/hero-bg.png"
-          className="w-full h-full object-cover grayscale-[20%]"
+          poster="/innova-crysta-real.jpg"
+          className="w-full h-full object-cover pointer-events-none"
         >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-night-drive-on-a-highway-through-a-city-3155-large.mp4" type="video/mp4" />
+          <source src="/cta-urbania-bg.mp4" type="video/mp4" />
         </video>
         {/* Dark Cinematic Overlay */}
         <div className="absolute inset-0 bg-primary/80 z-10" />
