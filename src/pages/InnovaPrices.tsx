@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
-import { VEHICLE_TARIFFS, redirectToOwnerWhatsApp } from '../types/booking';
+import { VEHICLE_TARIFFS, buildWhatsAppBookingUrl } from '../types/booking';
 
 const crystaPackages = [
   {
@@ -109,17 +109,17 @@ export function InnovaPrices() {
                         <Info size={18} className="text-accent mr-2.5 shrink-0" />
                         {pkg.note}
                       </p>
-                      <button
-                        onClick={() =>
-                          redirectToOwnerWhatsApp({
-                            vehicle: VEHICLE_TARIFFS.crysta.whatsappName,
-                            packageInfo: pkg.pkgLabel,
-                          })
-                        }
-                        className="w-full py-3.5 bg-accent text-primary hover:bg-white hover:text-primary border border-accent hover:border-white uppercase tracking-widest text-sm font-bold transition-all duration-300 rounded-lg shadow-lg cursor-pointer"
+                      <a
+                        href={buildWhatsAppBookingUrl({
+                          vehicle: VEHICLE_TARIFFS.crysta.whatsappName,
+                          packageInfo: pkg.pkgLabel,
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3.5 bg-accent text-primary hover:bg-white hover:text-primary border border-accent hover:border-white uppercase tracking-widest text-sm font-bold transition-all duration-300 rounded-lg shadow-lg cursor-pointer flex items-center justify-center"
                       >
                         Book Now
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </div>

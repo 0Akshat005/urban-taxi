@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { redirectToOwnerWhatsApp } from '../types/booking';
+import { buildWhatsAppBookingUrl } from '../types/booking';
 
 
 const navLinks = [
@@ -75,12 +75,14 @@ export function Navbar() {
 
         {/* Desktop Book Button */}
         <div className="hidden md:flex items-center ml-4">
-          <button
-            onClick={() => redirectToOwnerWhatsApp()}
-            className="px-8 py-3 bg-accent text-black text-[11px] font-extrabold uppercase tracking-[0.25em] hover:bg-white transition-all shadow-[0_4px_20px_rgba(0,0,0,0.6)] ring-1 ring-black/20 rounded-sm cursor-pointer"
+          <a
+            href={buildWhatsAppBookingUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center px-8 py-3 bg-accent text-black text-[11px] font-extrabold uppercase tracking-[0.25em] hover:bg-white transition-all shadow-[0_4px_20px_rgba(0,0,0,0.6)] ring-1 ring-black/20 rounded-sm cursor-pointer"
           >
             Book Now
-          </button>
+          </a>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -110,15 +112,15 @@ export function Navbar() {
               {link.name}
             </a>
           ))}
-          <button
-            onClick={() => {
-              redirectToOwnerWhatsApp();
-              setIsMobileMenuOpen(false);
-            }}
+          <a
+            href={buildWhatsAppBookingUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsMobileMenuOpen(false)}
             className="mt-3 px-6 py-3 border border-accent/50 text-white text-xs font-bold uppercase tracking-widest hover:bg-accent hover:text-primary transition-colors text-center w-full rounded-sm cursor-pointer"
           >
             Book Now
-          </button>
+          </a>
         </motion.div>
       )}
     </motion.nav>

@@ -7,8 +7,8 @@ import {
   OWNER_PHONE_DISPLAY,
   OWNER_PHONE_TEL,
   VEHICLE_TARIFFS,
+  buildWhatsAppBookingUrl,
   getTodayIsoDate,
-  redirectToOwnerWhatsApp,
 } from '../types/booking';
 import type { QuickTripDraft, TripType, VehicleKey } from '../types/booking';
 
@@ -92,6 +92,10 @@ export function HeroSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 w-full mb-3.5 sm:mb-4">
               {HERO_VEHICLES.map(({ key, ctaLabel }) => {
                 const tariff = VEHICLE_TARIFFS[key];
+                const whatsappHref = buildWhatsAppBookingUrl({
+                  vehicle: tariff.whatsappName,
+                  draft: quickDraft,
+                });
                 return (
                   <div
                     key={key}
@@ -108,19 +112,15 @@ export function HeroSection() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        redirectToOwnerWhatsApp({
-                          vehicle: tariff.whatsappName,
-                          draft: quickDraft,
-                        })
-                      }
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-full mt-3 py-2.5 px-4 bg-accent text-primary font-bold uppercase tracking-widest text-[11px] sm:text-xs hover:bg-white transition-all flex items-center justify-center space-x-2 rounded-lg shadow-md cursor-pointer"
                     >
                       <span>{ctaLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    </button>
+                    </a>
                   </div>
                 );
               })}

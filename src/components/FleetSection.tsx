@@ -12,7 +12,7 @@ import {
   Info,
   Award,
 } from 'lucide-react';
-import { OWNER_PHONE_TEL, VEHICLE_TARIFFS, redirectToOwnerWhatsApp } from '../types/booking';
+import { OWNER_PHONE_TEL, VEHICLE_TARIFFS, buildWhatsAppBookingUrl } from '../types/booking';
 import type { VehicleKey } from '../types/booking';
 
 const fleet: { id: VehicleKey; name: string; image: string }[] = [
@@ -421,17 +421,16 @@ export function FleetSection() {
 
                 {/* Actions - Direct Owner WhatsApp Redirect & Call */}
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      redirectToOwnerWhatsApp({ vehicle: activeDetails.whatsappName });
-                      setActiveService(null);
-                    }}
+                  <a
+                    href={buildWhatsAppBookingUrl({ vehicle: activeDetails.whatsappName })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setActiveService(null)}
                     className="flex-1 py-2.5 sm:py-3 px-4 bg-accent text-primary hover:bg-white transition-colors text-[11px] sm:text-xs uppercase tracking-widest font-bold flex items-center justify-center space-x-2 rounded-sm shadow-md cursor-pointer"
                   >
                     <span>Book {activeDetails.shortName}</span>
                     <ArrowRight size={14} />
-                  </button>
+                  </a>
                   <a
                     href={OWNER_PHONE_TEL}
                     className="flex-1 py-2.5 sm:py-3 px-4 border border-accent/60 text-accent hover:bg-accent/10 transition-colors text-[11px] sm:text-xs uppercase tracking-widest font-bold flex items-center justify-center space-x-2 rounded-sm cursor-pointer"

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { redirectToOwnerWhatsApp } from '../types/booking';
+import { buildWhatsAppBookingUrl } from '../types/booking';
 
 export function CtaSection() {
   return (
@@ -37,12 +37,14 @@ export function CtaSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.5 }}
         >
-          <button
-            onClick={() => redirectToOwnerWhatsApp()}
+          <a
+            href={buildWhatsAppBookingUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block px-10 py-5 bg-accent text-primary font-bold uppercase tracking-[0.2em] hover:bg-white transition-all duration-300 luxury-shadow"
           >
             Reserve Your Premium Ride
-          </button>
+          </a>
         </motion.div>
       </div>
     </section>

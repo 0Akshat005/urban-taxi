@@ -155,15 +155,3 @@ export function buildWhatsAppBookingUrl(options?: {
 
   return `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
-
-/**
- * Redirects immediately to the owner's WhatsApp chat with pre-filled booking context.
- */
-export function redirectToOwnerWhatsApp(options?: {
-  vehicle?: string;
-  draft?: Partial<QuickTripDraft>;
-  packageInfo?: string;
-}): void {
-  const url = buildWhatsAppBookingUrl(options);
-  window.open(url, '_blank', 'noopener,noreferrer');
-}
