@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { redirectToOwnerWhatsApp } from '../types/booking';
 
 const localPackages = [
   { duration: '4 hrs & 40 kms', price: '2,414', originalPrice: '2,607', discount: '8%' },
@@ -108,7 +109,10 @@ export function InnovaPrices() {
                     ₹19 per extra km & ₹225 per extra hour
                   </p>
                   <button 
-                    onClick={() => window.dispatchEvent(new CustomEvent('openBooking'))}
+                    onClick={() => redirectToOwnerWhatsApp({
+                      vehicle: 'Toyota Innova Crysta (7 Seater)',
+                      packageInfo: `Local (${pkg.duration}) — ₹${pkg.price}`
+                    })}
                     className="w-full py-3 md:py-3.5 bg-accent text-primary hover:bg-white hover:text-primary border border-accent hover:border-white uppercase tracking-widest text-sm font-bold transition-all duration-300 rounded-lg shadow-lg"
                   >
                     Book Now
@@ -152,7 +156,10 @@ export function InnovaPrices() {
                         ₹19 per extra km & ₹225 per extra hour
                     </p>
                     <button 
-                      onClick={() => window.dispatchEvent(new CustomEvent('openBooking'))}
+                      onClick={() => redirectToOwnerWhatsApp({
+                        vehicle: 'Toyota Innova Crysta (7 Seater)',
+                        packageInfo: `Outstation (${pkg.duration}) — ₹${pkg.price}`
+                      })}
                       className="w-full py-3 md:py-3.5 bg-accent text-primary hover:bg-white hover:text-primary border border-accent hover:border-white uppercase tracking-widest text-sm font-bold transition-all duration-300 rounded-lg shadow-lg"
                     >
                       Book Now
